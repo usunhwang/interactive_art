@@ -1,0 +1,66 @@
+/* The page canvas and entry screen share the active experiment's palette. */
+html[data-experiment]{background:var(--page-bg,#06191f);color-scheme:var(--page-scheme,dark)}
+html[data-experiment] body{min-height:100svh;background:var(--page-bg,#06191f)}
+
+html[data-experiment=blink]{
+  --page-bg:#faf7f1;--page-scheme:light;
+  --entry-text:#4d3a2c;--entry-accent:#aa6550;--entry-muted:#91745d;
+  --entry-button:#aa6550;--entry-button-text:#fff9ee;--entry-hover:#92533f;
+  --entry-nav:#eee7dc;--entry-border:#e2d7c9;--entry-tab:#fffefa;--entry-tab-text:#44372d;
+  --entry-radius:7px;--entry-shadow:0 4px 14px #9e624d1a;
+}
+html[data-experiment=pump]{
+  --page-bg:#f4f1e7;--page-scheme:light;
+  --entry-text:#414c3f;--entry-accent:#6a805f;--entry-muted:#6f7b65;
+  --entry-button:#819578;--entry-button-text:#fffdf3;--entry-hover:#6a805f;
+  --entry-nav:#e8ecdf;--entry-border:#cbd2bf;--entry-tab:#fffdf3;--entry-tab-text:#414c3f;
+  --entry-radius:6px;--entry-shadow:0 4px 14px #52664b18;
+}
+html[data-experiment=pottery]{
+  --page-bg:#201f1d;--page-scheme:dark;
+  --entry-text:#e9e0d2;--entry-accent:#d8c4a5;--entry-muted:#b8ac99;
+  --entry-button:#d9c5a7;--entry-button-text:#322b22;--entry-hover:#ead7b9;
+  --entry-nav:#292723;--entry-border:#4a4237;--entry-tab:#d8c4a5;--entry-tab-text:#2d2924;
+  --entry-radius:5px;--entry-shadow:0 6px 24px #0003;
+}
+html[data-experiment=photo]{
+  --page-bg:#242438;--page-scheme:dark;
+  --entry-text:#fff9e8;--entry-accent:#fff0a6;--entry-muted:#d9d3ea;
+  --entry-button:#fff0a6;--entry-button-text:#3f3758;--entry-hover:#fff6cc;
+  --entry-nav:#34334b;--entry-border:#5b5670;--entry-tab:#fff0a6;--entry-tab-text:#3f3758;
+  --entry-radius:30px;--entry-shadow:0 6px 24px #17112b33;
+}
+html[data-experiment=ascension]{
+  --page-bg:#211c23;--page-scheme:dark;
+  --entry-text:#fff2d3;--entry-accent:#ffe2a0;--entry-muted:#d9c7ad;
+  --entry-button:#f5deb1;--entry-button-text:#463323;--entry-hover:#fff0c9;
+  --entry-nav:#30262b;--entry-border:#665342;--entry-tab:#f5deb1;--entry-tab-text:#463323;
+  --entry-radius:30px;--entry-shadow:0 6px 24px #0003;
+}
+
+html[data-experiment]:not([data-experiment=water]):not([data-experiment=snow]) body{
+  color:var(--entry-text);color-scheme:var(--page-scheme);
+}
+html[data-experiment] body #welcome{color:var(--entry-text,inherit)}
+html[data-experiment] body #welcome h1 em{color:var(--entry-accent,#c5ebd9)}
+html[data-experiment] body #welcome #message{color:var(--entry-muted,#aabfbb)}
+html[data-experiment] body #welcome .privacy{color:var(--entry-muted,#809c98)}
+html[data-experiment]:not([data-experiment=water]):not([data-experiment=snow]) body #welcome .primary{
+  background:var(--entry-button);color:var(--entry-button-text);
+  border-radius:var(--entry-radius);box-shadow:var(--entry-shadow);
+}
+html[data-experiment]:not([data-experiment=water]):not([data-experiment=snow]) body #welcome .primary:hover:enabled{
+  background:var(--entry-hover);
+}
+html[data-experiment]:not([data-experiment=water]):not([data-experiment=snow]) body .examples{
+  background:var(--entry-nav);border-color:var(--entry-border);
+}
+html[data-experiment]:not([data-experiment=water]):not([data-experiment=snow]) body .examples button{
+  color:var(--entry-muted);
+}
+html[data-experiment]:not([data-experiment=water]):not([data-experiment=snow]) body .examples button[aria-pressed=true]{
+  background:var(--entry-tab);color:var(--entry-tab-text);
+}
+html[data-experiment]:not([data-experiment=water]):not([data-experiment=snow]) body button:focus-visible{
+  outline-color:var(--entry-accent);
+}
