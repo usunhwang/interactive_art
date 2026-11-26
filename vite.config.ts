@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 
 export default defineConfig(({ command, isPreview }) => ({
+  // GitHub project Pages serves this repository under /interactive_art/.
+  base: command === 'build' || isPreview ? '/interactive_art/' : '/',
   // Build and preview keep their existing behavior and do not require local keys.
   ...(command === 'serve' && !isPreview ? {
     server: {

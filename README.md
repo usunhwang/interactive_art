@@ -1,5 +1,27 @@
 # WaterTouch
 
+## GitHub Pages 배포
+
+배포 주소: **https://usunhwang.github.io/interactive_art/**
+
+1. GitHub 저장소 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다.
+2. 저장소의 Actions가 비활성화되어 있으면 **Settings → Actions → General**에서 이 워크플로에 쓰이는 GitHub 공식 Actions를 허용합니다.
+3. 이 변경을 커밋하고 `main` 브랜치에 푸시합니다. 이후 `main`에 푸시할 때마다 `.github/workflows/deploy.yml`이 의존성 설치, 테스트, 빌드, `dist/` 배포를 실행합니다.
+4. **Actions → Deploy to GitHub Pages**에서 성공 여부와 배포 링크를 확인합니다. 수동 재배포는 **Run workflow**로 실행합니다.
+
+별도 배포 토큰이나 Secrets, `gh-pages` 브랜치는 필요하지 않습니다. 워크플로의 기본 `GITHUB_TOKEN`을 사용합니다. GitHub Free에서는 공개 저장소여야 Pages를 사용할 수 있습니다. `github-pages` 환경에 승인 또는 브랜치 제한을 추가했다면 `main`의 배포를 허용해야 합니다.
+
+`vite.config.ts`는 빌드와 미리보기에 `/interactive_art/`를 사용하고, 로컬 개발은 `/`를 사용합니다. 저장소 이름을 바꾸거나 사용자 도메인을 연결하면 `base`를 새 경로에 맞게 수정하세요. 이미지와 MediaPipe 모델/WASM은 이 기본 경로를 따라 불러옵니다. 로컬 HTTPS 인증서는 배포에 필요하지 않습니다.
+
+```sh
+npm ci
+npm test
+npm run build
+npm run preview
+```
+
+미리보기 주소는 **http://localhost:4173/interactive_art/** 입니다. Pages에서는 HTTPS 배포 주소로 접속하고 브라우저의 카메라 권한을 허용하세요. GitHub Pages는 이 프로젝트의 `.br`/`.gz` 파일에 대한 사용자 지정 Content-Encoding 협상을 설정할 수 없으므로, 배포는 원본 파일을 기준으로 동작합니다.
+
 ## 08 고무 인간
 
 번호 메뉴의 **01 바로 아래에 있는 08 고무 인간**을 선택하고 **카메라로 시작하기**를 누르세요. 얼굴 전체와 손이 보이게 선 다음 얼굴 위에서 엄지와 검지를 맞대고, 집은 손을 움직이면 해당 지점의 얼굴이 고무처럼 부드럽게 늘어납니다. 손가락을 벌리면 약간 튕긴 뒤 원래 모습으로 돌아옵니다. 한 번에 한 손으로 잡으며, 얼굴 밖에서 이미 집은 손은 펼쳤다가 얼굴 위에서 다시 집어야 합니다.

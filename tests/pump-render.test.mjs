@@ -24,7 +24,7 @@ function setup() {
     elements.set(selector,value);return value
   }
   const gameSource=stripTypeScriptTypes(readFileSync(new URL('../src/pump-game.ts',import.meta.url),'utf8')).replaceAll('export class','class').replaceAll('export function','function')
-  const viewSource=stripTypeScriptTypes(readFileSync(new URL('../src/pump-view.ts',import.meta.url),'utf8')).replace(/^import .*$/gm,'').replace('export class','class')
+  const viewSource=stripTypeScriptTypes(readFileSync(new URL('../src/pump-view.ts',import.meta.url),'utf8')).replace(/^import .*$/gm,'').replace('export class','class').replaceAll('import.meta.env.BASE_URL', JSON.stringify('/interactive_art/'))
   const PumpView=runInNewContext(`${gameSource}\n${viewSource}; PumpView`,{innerWidth:800,innerHeight:600,devicePixelRatio:2,performance:{now:()=>1000}})
   const root=node('root'),view=new PumpView(root,()=>{},()=>{})
   return{view,root,stats,node,video:{readyState:2,videoWidth:1280,videoHeight:720,currentTime:1}}

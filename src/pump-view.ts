@@ -1,7 +1,7 @@
 import { PumpGame, isOpenPalm } from './pump-game'
 import type { PumpPoint, PumpTarget } from './pump-game'
 
-const rabbit = `<img class="pump-rabbit" src="/pump-rabbit.png" width="1312" height="1199" alt="분홍 볼과 긴 귀를 가진 노란 토끼" draggable="false">`
+const rabbit = `<img class="pump-rabbit" src="${import.meta.env.BASE_URL}pump-rabbit.png" width="1312" height="1199" alt="분홍 볼과 긴 귀를 가진 노란 토끼" draggable="false">`
 
 const pump = `<svg class="pump-machine" viewBox="0 0 280 340" aria-label="빨간 공기 펌프" role="img">
  <path d="M164 125C290 138 251 283 164 268S3 239 45 186Q62 163 106 171" fill="none" stroke="#6582b7" stroke-width="17"/>
