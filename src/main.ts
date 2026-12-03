@@ -20,6 +20,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <canvas id="snow" aria-label="구름과 눈, 입김이 있는 카메라 화면" hidden></canvas>
   <canvas id="markers" aria-hidden="true"></canvas>
   <header>
+    <a class="guestbook-link" href="${import.meta.env.BASE_URL}guestbook.html">방명록</a>
     <nav class="examples" aria-label="예제 선택"><button id="water-tab" aria-pressed="true">01 WaterTouch</button><button id="snow-tab" aria-pressed="false">02 Snow</button><button id="blink-tab" aria-pressed="false">03 눈뜨기 게임</button><button id="pump-tab" aria-pressed="false">04 펌프 게임</button><button id="pottery-tab" aria-pressed="false">05 도자기 물레</button><button id="photo-tab" aria-pressed="false">06 사진 프레임</button><button id="ascension-tab" aria-pressed="false">07 Ascension</button><button id="rubber-tab" aria-pressed="false">08 고무 인간</button></nav>
   </header>
   <main id="welcome">

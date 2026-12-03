@@ -1,5 +1,9 @@
 # WaterTouch
 
+## 방명록
+
+메인 화면 우상단의 **방명록**에서 이름과 메모를 남길 수 있습니다. Supabase 저장, 포스트잇 표시, 실시간 새 글 반영을 지원합니다. 연결 및 배포 단계는 [Supabase 설정 안내](SUPABASE_SETUP.md)를 참고하세요. SQL은 `supabase/guestbook.sql`, 로컬 환경 변수 예시는 `.env.example`에 있습니다.
+
 ## GitHub Pages 배포
 
 배포 주소: **https://usunhwang.github.io/interactive_art/**

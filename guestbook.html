@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#06191f" />
+    <meta name="description" content="WaterTouch에서 느낀 순간을 작은 메모로 남겨주세요." />
+    <title>방명록 · WaterTouch</title>
+  </head>
+  <body class="guestbook-page">
+    <header class="guestbook-header"><a class="brand" href="./">≈ WaterTouch</a><a class="home-link" href="./">메인으로</a></header>
+    <main class="guestbook-main">
+      <div class="guestbook-intro"><p class="eyebrow">LITTLE NOTES, LASTING MOMENTS</p><h1>당신의 순간을<br><em>여기에 남겨주세요.</em></h1><p>스쳐 간 생각도, 짧은 인사도 좋아요.<br>우리의 작은 메모가 모이는 곳.</p></div>
+      <div class="guestbook-layout">
+        <section class="note-composer" aria-labelledby="compose-title">
+          <h2 id="compose-title">방명록 쓰기</h2>
+          <form id="guestbook-form">
+            <fieldset id="guestbook-fields" disabled>
+              <label for="guest-name">이름</label><input id="guest-name" name="name" maxlength="30" required autocomplete="nickname" placeholder="어떤 이름으로 남길까요?" />
+              <label for="guest-message">하고 싶은 말</label><textarea id="guest-message" name="message" maxlength="500" rows="7" required placeholder="이곳에서의 순간을 들려주세요." aria-describedby="message-count"></textarea>
+              <span id="message-count">0 / 500</span>
+              <p class="public-note">이름과 내용은 모든 방문자에게 공개됩니다.</p>
+              <button id="submit-note" type="submit">작성하기</button>
+            </fieldset>
+          </form>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </section>
+        <section class="notes-section" aria-labelledby="notes-title">
+          <div class="notes-heading"><h2 id="notes-title">남겨진 마음들</h2><button id="refresh-notes" type="button">새로고침</button></div>
+          <p id="connection-status" role="status"></p>
+          <p id="list-status" role="status">방명록을 불러오고 있어요.</p>
+          <div id="notes" class="notes-grid"></div>
+          <button id="load-more" type="button" hidden>이전 방명록 더 보기</button>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/guestbook.ts"></script>
+  </body>
+</html>

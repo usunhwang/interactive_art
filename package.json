@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.2.3",
+    "@supabase/supabase-js": "^2.120.0",
     "three": "^0.187.0"
   }
 }
